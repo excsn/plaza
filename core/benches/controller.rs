@@ -370,7 +370,7 @@ fn command_queue(c: &mut Criterion, threaded: &Runtime, inline: &Runtime) {
       inline.block_on(async move {
         let started = Instant::now();
         for _ in 0..iters {
-          let (tx, rx) = oneshot::oneshot::<BenchState>();
+          let (tx, mut rx) = oneshot::oneshot::<BenchState>();
           tx.send(BenchState::default()).expect("the receiver is alive");
           black_box(rx.recv().await.expect("a sent value"));
         }
