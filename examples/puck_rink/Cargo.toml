@@ -64,6 +64,6 @@ name = "puck_rink"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "puck_rink_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

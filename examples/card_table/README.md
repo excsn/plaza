@@ -6,7 +6,7 @@ The example has two binaries that run the same game. The rules, the per-recipien
 
 ```sh
 cargo run -p plaza_example_card_table                    # the scripted run
-cargo run -p plaza_example_card_table --bin serve        # the browser version
+cargo run -p plaza_example_card_table --bin card_table_serve        # the browser version
 ```
 
 ## The scripted run
@@ -15,7 +15,7 @@ Three players over `InProcessSession`, a fixed seed, one scenario per round: eve
 
 ## The browser version
 
-`--bin serve` hosts on http://127.0.0.1:8081. It seeds the table from the clock and logs the seed, so every session deals differently and a logged deal can be replayed. The table deals once three seats are filled, so open **three tabs** or open one and wait: a bot takes an open seat after ten seconds and another ten after that. Click a card on your turn; stall and the turn timeout plays your best card for you.
+`--bin card_table_serve` hosts on http://127.0.0.1:8081. It seeds the table from the clock and logs the seed, so every session deals differently and a logged deal can be replayed. The table deals once three seats are filled, so open **three tabs** or open one and wait: a bot takes an open seat after ten seconds and another ten after that. Click a card on your turn; stall and the turn timeout plays your best card for you.
 
 The bots play from `player_view`, the same payload a browser is sent. A bot reading `TableState` would hold every hand at the table, which the example says a client cannot do.
 

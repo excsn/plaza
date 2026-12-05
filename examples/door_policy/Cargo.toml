@@ -46,7 +46,7 @@ path = "src/main.rs"
 required-features = ["server"]
 
 [[bin]]
-name = "serve"
+name = "door_policy_serve"
 path = "src/bin/serve.rs"
 required-features = ["server"]
 

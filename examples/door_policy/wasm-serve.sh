@@ -8,4 +8,4 @@ here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/.." && pwd)"
 
 "$here/wasm-build.sh"
-exec cargo run -p plaza_example_door_policy --bin serve --manifest-path "$root/Cargo.toml"
+exec cargo run -p plaza_example_door_policy --bin door_policy_serve --manifest-path "$root/Cargo.toml"

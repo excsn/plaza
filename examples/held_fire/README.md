@@ -23,7 +23,7 @@ Each side sees an enemy only while one of its living units has walking sight of 
 ./run-native.sh --role client --connect ws://<host>:8304/ws
 ./run-native.sh --role headless
 ./wasm-serve.sh                          # rebuild the browser client and serve it headless on 8096
-cargo run -p held_fire --bin scripted    # no window: the offers and the ledger as a gate
+cargo run -p held_fire --bin held_fire_scripted    # no window: the offers and the ledger as a gate
 ```
 
 On your activation (banner and clock at the bottom), click one of your fresh units, then a blue cell to march, a gold-ringed enemy to shoot or **OVERWATCH**. When your watcher's lane is crossed, the offer fills the screen: FIRE or HOLD under a draining bar and doing nothing holds. A lone commander gets the bot; extra joiners see the whole board.

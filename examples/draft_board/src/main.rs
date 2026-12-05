@@ -13,7 +13,7 @@
 //! round-robin one takes.
 //!
 //! This binary is the scripted run. To draft by hand, `cargo run -p
-//! plaza_example_draft_board --bin serve` and open three browser tabs.
+//! plaza_example_draft_board --bin draft_board_serve` and open three browser tabs.
 
 use plaza_example_draft_board::logic::DraftLogic;
 use plaza_example_draft_board::snapshot::BoardSnapshotter;

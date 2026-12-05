@@ -11,7 +11,7 @@ use plaza_example_door_policy::types::{ArcadeOp, DuplicateLogin, Refusal, PER_IP
 use plaza_example_door_policy::visit::{Knocker, Status, Visit, BANNED};
 use plaza_example_door_policy::{ws_arcade, ws_route};
 
-/// The arcade `serve` runs, on a free port, on its own actix system.
+/// The arcade `door_policy_serve` runs, on a free port, on its own actix system.
 fn door() -> (String, Arc<Door>) {
   let (tx, rx) = std::sync::mpsc::channel();
   std::thread::spawn(move || {

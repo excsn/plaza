@@ -45,6 +45,6 @@ name = "quick_draw"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "quick_draw_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

@@ -46,6 +46,6 @@ name = "held_fire"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "held_fire_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

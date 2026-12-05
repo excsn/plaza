@@ -18,7 +18,7 @@
 //!
 //! This binary is the scripted run: three players, a fixed seed and one
 //! scenario per round. To play it yourself, `cargo run -p
-//! plaza_example_card_table --bin serve` and open three browser tabs.
+//! plaza_example_card_table --bin card_table_serve` and open three browser tabs.
 
 use plaza_example_card_table::logic::TableLogic;
 use plaza_example_card_table::snapshot::TableSnapshotter;

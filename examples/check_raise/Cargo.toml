@@ -46,6 +46,6 @@ name = "check_raise"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "check_raise_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

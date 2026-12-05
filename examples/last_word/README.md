@@ -15,7 +15,7 @@ Four spells, no deck, no hidden information: **Bolt** (4 damage, sorcery-speed: 
 ./run-native.sh --role client --connect ws://<host>:8305/ws
 ./run-native.sh --role headless
 ./wasm-serve.sh                          # rebuild the browser client and serve it headless on 8096
-cargo run -p last_word --bin scripted    # no window: the accounting as a gate
+cargo run -p last_word --bin last_word_scripted    # no window: the accounting as a gate
 ```
 
 The stack is the middle of the screen, bottom up, the top marked "resolves next"; a counter visibly lands on the thing it answers. When the gold outline is on your totem the window is yours: the spell row along the bottom grays out what is illegal right now (a Bolt off-turn, a Counter with nothing to answer, anything you cannot afford) and PASS (or Space) declines. A response window has a 7-second clock (15 seconds when it is your own turn on a quiet stack) and letting it run out passes.

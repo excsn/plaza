@@ -6,7 +6,7 @@ Four seats delving through locked rooms. It covers the part of session-keeping n
 ./run-native.sh                          # desktop window; hosts and plays (--role host)
 ./run-native.sh --role client --connect ws://host:8098/ws
 ./wasm-serve.sh                          # build the browser client, host it on :8098
-cargo run -p grace_run --bin scripted    # the whole arc, asserted
+cargo run -p grace_run --bin grace_run_scripted    # the whole arc, asserted
 ```
 
 Grab the coins, take a key, turn it in the door; the party walks through an open door by itself, but **not while a seat is held**. Hirelings fill empty seats after a wait. The panel's buttons cut your own link so you can see what happens when it drops.

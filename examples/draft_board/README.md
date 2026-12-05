@@ -4,7 +4,7 @@ A snake draft, written to test whether `TurnManager` fits a second turn order or
 
 ```sh
 cargo run -p plaza_example_draft_board                    # the scripted run
-cargo run -p plaza_example_draft_board --bin serve        # the browser version
+cargo run -p plaza_example_draft_board --bin draft_board_serve        # the browser version
 ```
 
 ## Background

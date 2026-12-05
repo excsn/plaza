@@ -48,6 +48,6 @@ name = "map_forge"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "map_forge_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

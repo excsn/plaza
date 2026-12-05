@@ -45,4 +45,4 @@ The provider is one async trait with one method; `NoSnapshots` is for apps with 
 
 ## The lab
 
-Run [card_table](../../examples/card_table/) (`cargo run -p plaza_example_card_table --bin serve`, three browser tabs) and watch each tab show a different, correct view of the same table. Then run [fog_skirmish](../../examples/fog_skirmish/), open the leak counter and try to make it move without the leak-mode button.
+Run [card_table](../../examples/card_table/) (`cargo run -p plaza_example_card_table --bin card_table_serve`, three browser tabs) and watch each tab show a different, correct view of the same table. Then run [fog_skirmish](../../examples/fog_skirmish/), open the leak counter and try to make it move without the leak-mode button.

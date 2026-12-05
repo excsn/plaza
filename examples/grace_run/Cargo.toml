@@ -46,6 +46,6 @@ name = "grace_run"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "grace_run_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

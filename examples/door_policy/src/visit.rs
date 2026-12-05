@@ -21,7 +21,7 @@ pub enum Knocker {
   Nothing,
 }
 
-/// The account `serve` bans at startup, so the ban has something to refuse.
+/// The account `door_policy_serve` bans at startup, so the ban has something to refuse.
 pub const BANNED: Account = 99;
 
 impl Knocker {

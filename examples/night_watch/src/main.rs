@@ -15,7 +15,7 @@
 //! - Per-recipient secrecy: each player sees only their own role, except the
 //!   dead, who see every role.
 //!
-//! To play it yourself, `cargo run -p plaza_example_night_watch --bin serve`
+//! To play it yourself, `cargo run -p plaza_example_night_watch --bin night_watch_serve`
 //! and open a browser tab. Bots take the seats nobody fills.
 
 use plaza_example_night_watch::guard::VillageGuard;

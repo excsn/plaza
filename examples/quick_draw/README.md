@@ -6,7 +6,7 @@ Two duelists wait for one signal and whoever fires first wins. The whole outcome
 ./run-native.sh                          # desktop window; hosts and plays (--role host)
 ./run-native.sh --role client --connect ws://host:8096/ws
 ./wasm-serve.sh                          # build the browser client, host it on :8096
-cargo run -p quick_draw --bin scripted   # the in-process arc, mill numbers included
+cargo run -p quick_draw --bin quick_draw_scripted   # the in-process arc, mill numbers included
 ```
 
 One tab and the bot takes the other seat after five seconds. Fire on the signal with a click or SPACE; fire early and you false start.

@@ -25,7 +25,7 @@ One deviation to know about before reusing the pattern ([`src/logic.rs`](src/log
 ./run-native.sh --role client --connect ws://<host>:8303/ws
 ./run-native.sh --role headless          # the deployable server
 ./wasm-serve.sh                          # build the browser client and host it
-cargo run -p turn_gauge --bin scripted   # no window, no socket: the audit as a gate
+cargo run -p turn_gauge --bin turn_gauge_scripted   # no window, no socket: the audit as a gate
 ```
 
 A lone commander gets the bot on the other side after a few seconds; a second human takes it if they arrive first. Extra joiners watch. A commander who lets their clock run out is acted for by the server and a commander who leaves hands their side to the bot, so a battle never stalls on a vacant chair.

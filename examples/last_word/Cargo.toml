@@ -46,6 +46,6 @@ name = "last_word"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "last_word_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

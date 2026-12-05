@@ -6,10 +6,10 @@ Two-on-two air hockey, built for a case no server-authoritative example had: a b
 ./run-native.sh                          # desktop window; hosts and plays (--role host)
 ./run-native.sh --role client --connect ws://host:8097/ws
 ./wasm-serve.sh                          # build the browser client, host it on :8097
-cargo run -p puck_rink --bin scripted    # the headless re-simulation audit
+cargo run -p puck_rink --bin puck_rink_scripted    # the headless re-simulation audit
 
 PUCK_RINK_FEATURES=rapier ./run-native.sh --physics rapier     # the same rink on a solver
-cargo run -p puck_rink --features rapier --bin scripted -- --physics both
+cargo run -p puck_rink --features rapier --bin puck_rink_scripted -- --physics both
 ```
 
 Every seat always has an actor: bots skate until humans take their paddles, one leaver at a time. WASD or arrows; push the puck through the far mouth. Paddles are solid to each other, each team is fenced to its own half and only the puck crosses the line. A touch reflects the puck (the tangential component survives, topped up to shot speed along the normal), so a puck pinched between two paddles works its way out instead of bouncing between them forever. Bots are tuned to play like humans: they re-decide on a 200ms reaction (twelve ticks, staggered by seat) rather than at 60Hz, coast for the tail of every hold so their sustained speed sits below a held key and only the nearer of a pair chases while the partner minds the net. The cadence is also what keeps every client's repeat-last predictor mostly right about them; a bot chattering between held directions defeats it and the correction smear that causes is visible.

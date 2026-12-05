@@ -4,7 +4,7 @@ A village with a wolf in it, written to exercise two parts of `flow_control` tha
 
 ```sh
 cargo run -p plaza_example_night_watch                    # the scripted run
-cargo run -p plaza_example_night_watch --bin serve        # the browser version, one tab and bots
+cargo run -p plaza_example_night_watch --bin night_watch_serve        # the browser version, one tab and bots
 ```
 
 Social deduction without chat is a thin game, because most of the genre's interest is in the talking. This example is a lab for the phase machine and the secrecy. A vote-only village is not much fun to play.

@@ -48,6 +48,6 @@ name = "field_orders"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "field_orders_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]

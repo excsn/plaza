@@ -46,6 +46,6 @@ name = "turn_gauge"
 path = "src/main.rs"
 
 [[bin]]
-name = "scripted"
+name = "turn_gauge_scripted"
 path = "src/bin/scripted.rs"
 required-features = ["server"]
