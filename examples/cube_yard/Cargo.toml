@@ -14,7 +14,7 @@ web = ["client", "websocket", "plaza_ws/miniquad"]
 websocket = ["dep:plaza_ws", "dep:plaza_wire"]
 
 [dependencies]
-parking_lot = "0.12"
+parking_lot = "0.13"
 plaza = { workspace = true }
 plaza_client_utils = { workspace = true }
 playground_common = { workspace = true }
@@ -32,7 +32,7 @@ tracing = { workspace = true, optional = true }
 # Server-side only and configured the opposite way to puck_rink's: state sync
 # does not re-simulate on the client, so nothing here needs determinism and
 # `parallel` can be enabled.
-rapier3d = { version = "=0.35.1", optional = true, default-features = false, features = [
+rapier3d = { version = "=0.36.1", optional = true, default-features = false, features = [
   "dim3",
   "f32",
   "std",

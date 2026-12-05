@@ -39,7 +39,7 @@ egui-macroquad = "=0.17.3"
 # Determinism holds same-version-only, so the exact version affects
 # correctness. `enhanced-determinism` is added by the `rapier-determinism`
 # feature, not here.
-rapier2d = { version = "=0.35.1", optional = true, default-features = false, features = [
+rapier2d = { version = "=0.36.1", optional = true, default-features = false, features = [
   "dim2",
   "f32",
   "std",

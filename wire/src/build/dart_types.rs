@@ -296,7 +296,7 @@ impl Generator {
           syn::Type::TraitObject(_) => "a trait object",
           syn::Type::ImplTrait(_) => "an impl-trait type",
           syn::Type::Macro(_) => "a macro-generated type",
-          syn::Type::BareFn(_) => "a function pointer",
+          syn::Type::FnPtr(_) => "a function pointer",
           syn::Type::Array(_) | syn::Type::Slice(_) => "an array or slice (use Vec)",
           _ => "an unsupported type form",
         };

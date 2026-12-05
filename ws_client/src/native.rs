@@ -105,13 +105,13 @@ fn run(url: String, commands: Receiver<Command>, events: Sender<Event>, state: A
       match commands.try_recv() {
         Ok(Command::Binary(bytes)) => {
           worked = true;
-          if socket.send(Message::Binary(bytes)).is_err() {
+          if socket.send(Message::Binary(bytes.into())).is_err() {
             return finish(&state, &events, CloseReason::Error("send failed".to_owned()));
           }
         }
         Ok(Command::Text(text)) => {
           worked = true;
-          if socket.send(Message::Text(text)).is_err() {
+          if socket.send(Message::Text(text.into())).is_err() {
             return finish(&state, &events, CloseReason::Error("send failed".to_owned()));
           }
         }

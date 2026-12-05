@@ -35,7 +35,7 @@ use crate::sim::{
 /// are two different simulations with the same version number.
 pub const PIN: u32 = pin_of(RAPIER_VERSION, DETERMINISM);
 
-const RAPIER_VERSION: &str = "0.35.1";
+const RAPIER_VERSION: &str = "0.36.1";
 
 const DETERMINISM: &str = if cfg!(feature = "rapier-determinism") { "+enhanced" } else { "-plain" };
 
@@ -74,6 +74,7 @@ pub struct RapierWorld {
   narrow_phase: NarrowPhase,
   impulse_joints: ImpulseJointSet,
   multibody_joints: MultibodyJointSet,
+  soft_bodies: SoftBodySet,
   ccd: CCDSolver,
   params: IntegrationParameters,
   paddles: [RigidBodyHandle; SEATS],
@@ -222,6 +223,7 @@ impl RapierWorld {
       narrow_phase: NarrowPhase::new(),
       impulse_joints: ImpulseJointSet::new(),
       multibody_joints: MultibodyJointSet::new(),
+      soft_bodies: SoftBodySet::new(),
       ccd: CCDSolver::new(),
       params,
       paddles,
@@ -276,6 +278,7 @@ impl RapierWorld {
       &mut self.colliders,
       &mut self.impulse_joints,
       &mut self.multibody_joints,
+      &mut self.soft_bodies,
       &mut self.ccd,
       &(),
       &(),

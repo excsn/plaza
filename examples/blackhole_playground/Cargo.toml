@@ -16,7 +16,7 @@ websocket = ["dep:plaza_ws", "plaza_ws/json", "dep:plaza_wire", "dep:serde_json"
 plaza_client_utils = { workspace = true, features = ["net-sim"] }
 plaza_server_utils = { workspace = true }
 playground_common = { workspace = true }
-parking_lot = "0.12"
+parking_lot = "0.13"
 serde = { workspace = true }
 serde_json = { version = "^1", optional = true }
 

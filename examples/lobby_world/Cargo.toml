@@ -13,7 +13,7 @@ plaza_wire = { workspace = true }
 
 actix-web = "^4"
 async-trait = { workspace = true }
-parking_lot = "^0.12"
+parking_lot = "^0.13"
 serde = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }

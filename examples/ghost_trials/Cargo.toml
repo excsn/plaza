@@ -16,7 +16,7 @@ websocket = ["dep:plaza_ws", "dep:plaza_wire"]
 plaza_client_utils = { workspace = true, features = ["net-sim", "fixed"] }
 plaza_server_utils = { workspace = true }
 playground_common = { workspace = true, features = ["touch"] }
-parking_lot = "0.12"
+parking_lot = "0.13"
 serde = { workspace = true }
 
 plaza_ws = { workspace = true, optional = true, features = ["pump"] }

@@ -19,7 +19,7 @@ plaza_wire = { version = "0.7.1", path = "../wire", default-features = false, fe
 serde = { workspace = true }
 async-trait = { workspace = true }
 fibre = { workspace = true }
-parking_lot = "^0.12"
+parking_lot = "^0.13"
 thiserror = { workspace = true }
 tokio = { version = "^1", features = ["macros", "sync", "time"] }
 tracing = { workspace = true }

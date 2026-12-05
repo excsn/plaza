@@ -558,7 +558,7 @@ fn quote_type(ty: &syn::Type) -> String {
     syn::Type::TraitObject(_) => "a trait object".into(),
     syn::Type::ImplTrait(_) => "an impl-trait type".into(),
     syn::Type::Macro(_) => "a macro-generated type".into(),
-    syn::Type::BareFn(_) => "a function pointer".into(),
+    syn::Type::FnPtr(_) => "a function pointer".into(),
     _ => "an unsupported type form".into(),
   }
 }

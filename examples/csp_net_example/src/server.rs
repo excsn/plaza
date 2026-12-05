@@ -32,7 +32,6 @@ use plaza::{
 
 use async_trait::async_trait;
 use fibre::mpsc;
-use rand::Rng;
 use std::{
   collections::HashMap,
   fmt::Debug,
@@ -191,8 +190,8 @@ impl StateLogic<GameOp, PlayerId, ServerGameState> for ServerLogic {
         if let Some(player_id) = agent.id_cloned()
           && let std::collections::hash_map::Entry::Vacant(e) = state.boxes.entry(player_id) {
             let initial_pos = Vec2 {
-              x: rand::thread_rng().gen_range(-50.0..50.0),
-              y: rand::thread_rng().gen_range(-50.0..50.0),
+              x: rand::random_range(-50.0..50.0),
+              y: rand::random_range(-50.0..50.0),
             };
             let initial_box_state = BoxState {
               position: initial_pos,

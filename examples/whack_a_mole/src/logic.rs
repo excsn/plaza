@@ -8,7 +8,6 @@ use plaza::{
   session::TargetedOp,
   state_logic::{LogicInput, LogicOutput, StateLogic, StateLogicError},
 };
-use rand::Rng;
 use std::collections::HashMap;
 use std::fmt::Debug;
 use tracing::{debug, info, warn};
@@ -109,7 +108,7 @@ impl StateLogic<MoleOp, PlayerId, MoleGameState> for MoleLogic {
         for event in state.scheduler.due(state.current_tick, &state.phase) {
           match event {
             MoleGameEvent::SpawnMoleRequest => {
-              let new_slot = rand::thread_rng().gen_range(0..MAX_MOLE_SLOTS);
+              let new_slot = rand::random_range(0..MAX_MOLE_SLOTS);
               state.current_mole_slot = Some(new_slot);
               state.mole_spawn_tick = Some(state.current_tick);
               state.phase.transition_to(MolePhase::Up, &mut ctx, MoleOp::PhaseChanged);

@@ -28,7 +28,7 @@ serde = { workspace = true }
 uuid = { version = "1", features = ["v4", "serde"] }
 tokio = { version = "1", features = ["sync", "rt"] }
 tracing = "0.1"
-parking_lot = "0.12"
+parking_lot = "0.13"
 thiserror = { workspace = true }
 
 [dev-dependencies]

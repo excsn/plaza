@@ -27,7 +27,7 @@ build = ["dep:syn", "dep:proc-macro2"]
 serde = { version = "^1.0", features = ["derive"], optional = true }
 serde_json = { version = "^1.0", optional = true }
 rmp-serde = { version = "^1", optional = true }
-syn = { version = "2", features = ["full"], optional = true }
+syn = { version = "3", features = ["full"], optional = true }
 proc-macro2 = { version = "1", features = ["span-locations"], optional = true }
 
 [dev-dependencies]
