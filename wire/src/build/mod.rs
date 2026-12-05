@@ -342,6 +342,30 @@ mod tests {
   }
 
   #[test]
+  fn test_only_items_are_not_part_of_the_shape() {
+    let plain = version_of_sources([&b"enum Op { Ping }"[..]]);
+    let with_module = b"enum Op { Ping }\n#[cfg(test)]\nmod tests {\n  use super::*;\n  #[derive(Debug)]\n  enum TestOp {\n    Move { x: i32 },\n  }\n  #[test]\n  fn t() {}\n}\n";
+    assert_eq!(plain, version_of_sources([&with_module[..]]), "a test module holding a type");
+    let with_fixture = b"enum Op { Ping }\n#[cfg(test)]\nstruct Fixture { a: u8 }\n";
+    assert_eq!(plain, version_of_sources([&with_fixture[..]]), "a test-only struct");
+  }
+
+  #[test]
+  fn a_type_after_a_test_module_still_counts() {
+    let module = "#[cfg(test)]\nmod tests {\n  enum TestOp { A }\n  fn t() { if true { } }\n}\n";
+    let without = version_of_sources([format!("enum Op {{ Ping }}\n{module}").as_bytes()]);
+    let with = version_of_sources([format!("enum Op {{ Ping }}\n{module}enum Late {{ A }}\n").as_bytes()]);
+    assert_ne!(without, with);
+  }
+
+  #[test]
+  fn a_type_behind_another_cfg_still_counts() {
+    let plain = version_of_sources([&b"enum Op { Ping }"[..]]);
+    let gated = version_of_sources([&b"enum Op { Ping }\n#[cfg(feature = \"x\")]\nstruct Extra { a: u8 }\n"[..]]);
+    assert_ne!(plain, gated);
+  }
+
+  #[test]
   fn line_endings_do_not_change_the_version() {
     // Otherwise a checkout on Windows disagrees with one on Linux and every
     // cross-platform client is told it is outdated.

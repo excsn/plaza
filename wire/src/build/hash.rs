@@ -30,7 +30,8 @@ pub(crate) fn fnv1a(bytes: &[u8], mut hash: u32) -> u32 {
 /// Kept: `struct`, `enum` and `union` definitions, with their attributes, so a
 /// `#[serde(rename)]`, an explicit discriminant, a new field, a new variant or
 /// a reordering all move the hash. Discarded: comments, `use`, `impl`, `fn`,
-/// `const` and whitespace.
+/// `const`, whitespace and any item marked `#[cfg(test)]`, including a whole
+/// test module.
 ///
 /// **Limit.** This reads the text and does not resolve types. If a field's
 /// type is defined in a file you did not list, changing that type does not
@@ -43,6 +44,8 @@ pub fn type_definitions(source: &[u8]) -> String {
   let mut pending_attrs = String::new();
   let mut depth = 0usize;
   let mut capturing = false;
+  let mut skipping = false;
+  let mut opened = false;
 
   for raw_line in text.lines() {
     // Comments never affect the wire and they are the biggest single source of
@@ -53,6 +56,16 @@ pub fn type_definitions(source: &[u8]) -> String {
     };
     let line = line.trim();
     if line.is_empty() && !capturing {
+      continue;
+    }
+
+    if skipping {
+      opened |= line.contains('{');
+      depth += line.matches('{').count();
+      depth = depth.saturating_sub(line.matches('}').count());
+      if depth == 0 && (opened || line.ends_with(';')) {
+        skipping = false;
+      }
       continue;
     }
 
@@ -69,6 +82,16 @@ pub fn type_definitions(source: &[u8]) -> String {
 
     if line.starts_with("#[") || line.starts_with("#!") {
       push_normalised(&mut pending_attrs, line);
+      continue;
+    }
+
+    // A test-only item never reaches the wire, whether it is a type or a
+    // module of them.
+    if pending_attrs.contains("#[cfg(test)]") {
+      pending_attrs.clear();
+      opened = line.contains('{');
+      depth = line.matches('{').count().saturating_sub(line.matches('}').count());
+      skipping = !(depth == 0 && (opened || line.ends_with(';')));
       continue;
     }
 

@@ -301,7 +301,7 @@ The walk starts at the roots and follows field types transitively, generic argum
 *   **`emit_dart(sources: &[P], dart_path)`**: the Dart half of `emit`. Writes the same derived version as `const int wireProtocol` at `dart_path`, where a paired Dart client imports it, so the handshake is computed on both ends instead of computed on one and declared `unknown` on the other. The file is meant to be **committed**, because a Dart build cannot run this build script; the write is skipped when the content already matches, a hand edit is overwritten on the next build (the file itself is watched) and a missing parent directory panics rather than being skipped.
 *   **`assert_dart_protocol(dart_path, expected: u32)`**: the one-line pin test beside a server whose build writes the Dart const; fails naming both numbers and the fix when the committed copy drifted. Defence-in-depth: a stale client also self-announces at runtime through the `Hello` handshake. `examples/parlour_game/tests/dart_protocol_pin.rs` is the model.
 *   **`version_of(sources: &[P]) -> u32`** / **`version_of_sources(iter) -> u32`**: the file-list hash itself, if you would rather place it yourself.
-*   **`type_definitions(source: &[u8]) -> String`**: the declarations the hash is taken over, with everything else stripped. Hashing these rather than whole files is what makes the version reproducible.
+*   **`type_definitions(source: &[u8]) -> String`**: the declarations the hash is taken over, with everything else stripped, including any `#[cfg(test)]` item or module. Hashing these rather than whole files is what makes the version reproducible.
 
 ```rust,ignore
 // build.rs
