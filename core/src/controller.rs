@@ -528,12 +528,16 @@ where
     let session_presence_rx = self.session_presence_rx.take().expect("run called once");
     let session_incoming_ops_rx = self.session_incoming_rx.take().expect("run called once");
 
+    // Commands and session ops take turns when both are ready. A full command
+    // queue (a tick that outgrows its interval) must not hold client ops
+    // forever. A flood of ops must not hold a tick or a shutdown.
+    let mut ops_first = false;
+
     loop {
       tokio::select! {
         // Presence first: a session announces a join before it accepts that
         // connection's ops, so this is what keeps an op behind its sender's
-        // join. Commands next, so a tick or a shutdown is not starved by a
-        // flood of ops.
+        // join.
         biased;
 
         // Arrivals and departures, in the order the session saw them.
@@ -550,7 +554,13 @@ where
           }
         }
 
+        Ok(session_msg) = session_incoming_ops_rx.recv(), if ops_first => {
+          ops_first = false;
+          self.handle_session_message(session_msg).await;
+        }
+
         Ok(command) = self.command_rx.recv() => {
+          ops_first = true;
           debug!(?command, "Received command");
           // Sampled here rather than continuously: this is what the loop saw when
           // it took the command, which is the number that says whether a producer
@@ -577,10 +587,8 @@ where
           }
         }
 
-        Ok(session_msg) = session_incoming_ops_rx.recv() => {
-          debug!(?session_msg, "Received message from session subscription");
-          let SessionMessage { from, ops } = session_msg;
-          self.handle_logic_input(LogicInput::AgentOps { source: from, ops }).await;
+        Ok(session_msg) = session_incoming_ops_rx.recv(), if !ops_first => {
+          self.handle_session_message(session_msg).await;
         }
         else => {
           info!("Controller's command or session event channel closed. Shutting down.");
@@ -588,6 +596,12 @@ where
         }
       }
     }
+  }
+
+  async fn handle_session_message(&mut self, session_msg: SessionMessage<Op, ID>) {
+    debug!(?session_msg, "Received message from session subscription");
+    let SessionMessage { from, ops } = session_msg;
+    self.handle_logic_input(LogicInput::AgentOps { source: from, ops }).await;
   }
 
   /// Handles one command. Returns whether the loop should keep running.
