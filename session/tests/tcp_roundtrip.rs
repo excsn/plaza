@@ -479,19 +479,6 @@ async fn a_refused_socket_hears_the_farewell_and_registers_nothing() {
   assert_eq!(session.manager().stats().refused(), 1);
 }
 
-/// Reads frames until an `Ops` frame arrives, skipping probes.
-async fn next_ops_frame(
-  client: &mut Framed<TcpStream, LengthDelimitedCodec>,
-) -> Option<Vec<TestOp>> {
-  loop {
-    let frame = with_timeout(client.next()).await?.ok()?;
-    let (tag, body) = plaza_wire::frame::split(&frame)?;
-    if plaza_wire::frame::Kind::from_byte(tag) == Some(plaza_wire::frame::Kind::Ops) {
-      return JsonCodec.decode(body).ok();
-    }
-  }
-}
-
 /// Reads frames until a `Goodbye` arrives, skipping probes and ops.
 async fn next_goodbye(client: &mut Framed<TcpStream, LengthDelimitedCodec>) -> Option<Goodbye> {
   loop {

@@ -102,11 +102,6 @@ mod tests {
   use std::collections::hash_map::DefaultHasher;
   use std::hash::Hasher;
 
-  #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-  enum TestOp {
-    Move { x: i32 },
-  }
-
   fn hash_of<T: Hash>(value: &T) -> u64 {
     let mut hasher = DefaultHasher::new();
     value.hash(&mut hasher);
