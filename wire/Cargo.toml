@@ -1,6 +1,7 @@
 [package]
 name = "plaza_wire"
-version = "0.7.1"
+version = "0.8.0"
+include = ["/src/**/*.rs", "/build.rs", "/Cargo.toml", "/README.md", "/README.USAGE.md", "/API_REFERENCE.md"]
 edition = { workspace = true }
 authors = { workspace = true }
 license = { workspace = true }

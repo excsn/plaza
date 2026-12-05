@@ -1,6 +1,7 @@
 [package]
 name = "plaza_ws"
-version = "0.7.0"
+version = "0.8.0"
+include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/README.USAGE.md", "/API_REFERENCE.md"]
 edition = { workspace = true }
 authors = { workspace = true }
 license = { workspace = true }
@@ -25,7 +26,7 @@ pump = ["dep:plaza_wire", "dep:plaza_client_utils", "dep:serde"]
 [dependencies]
 parking_lot = { version = "^0.13", optional = true }
 plaza_client_utils = { version = "0.7.0", path = "../client_utils", optional = true }
-plaza_wire = { version = "0.7.1", path = "../wire", optional = true, default-features = false, features = ["serde"] }
+plaza_wire = { version = "0.8.0", path = "../wire", optional = true, default-features = false, features = ["serde"] }
 serde = { version = "^1", optional = true }
 serde_json = { version = "^1", optional = true }
 tungstenite = { version = "^0.30", optional = true, features = ["rustls-tls-webpki-roots"] }
